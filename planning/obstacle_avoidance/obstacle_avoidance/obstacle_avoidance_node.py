@@ -8,7 +8,7 @@ class ObstacleAvoidance(Node):
     def __init__(self):
         super().__init__('obstacle_avoidance_node')
 
-        # ✅ Parameters
+        # Parameters
         self.declare_parameter('threshold_distance', 0.8)
         self.declare_parameter('forward_speed', 0.2)
         self.declare_parameter('turn_speed', 0.5)
@@ -17,7 +17,7 @@ class ObstacleAvoidance(Node):
         self.forward_speed = self.get_parameter('forward_speed').value
         self.turn_speed = self.get_parameter('turn_speed').value
 
-        # ✅ Subscriber
+        # Subscriber
         self.subscription = self.create_subscription(
             LaserScan,
             '/scan',
@@ -25,7 +25,7 @@ class ObstacleAvoidance(Node):
             10
         )
 
-        # ✅ Publisher
+        # Publisher
         self.publisher = self.create_publisher(Twist, '/cmd_vel', 10)
 
     def scan_callback(self, msg):
